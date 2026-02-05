@@ -39,10 +39,11 @@ int main() {
     cout << "[PASS] Equality operator works" << endl;
    } else {
 
-       cout << "\n--- All Basic Tests Passed! ---" << endl;
+        cout << "[FAIL] Equality operator failed" << endl;
 
-   }
-
-
+        return 1;
+    }
+    cout << "\nAll tests completed." << endl;
     return 0;
+
 }
