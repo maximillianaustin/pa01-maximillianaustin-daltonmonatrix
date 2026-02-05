@@ -1,5 +1,5 @@
 // card.cpp
-// Author: Your name
+// Author: Maximillian Austin
 // Implementation of the classes defined in card.h
 
 #include "card.h"
