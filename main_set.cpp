@@ -75,7 +75,8 @@ int main(int argv, char** argc){
   for (const auto& c : set1) {
     cout << c << endl;
   }
-  cout << "\nBob's cards (in order):" << endl; 
+
+  cout << "\nBob's cards:" << endl; 
   for (const auto& c : set2) {
     cout << c << endl;
   }
