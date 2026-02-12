@@ -13,9 +13,6 @@ void assertTrue(bool condition, string testName) {
         cout << "[FAIL] " << testName << endl;
     }
 }
-
-// ==========================================
-// 1. BST Public Method Tests
 // ==========================================
 void testBSTPublicMethods() {
     cout << "\n--- Testing BST Public Methods ---\n";
@@ -63,8 +60,7 @@ void testBSTPublicMethods() {
 }
 
 // ==========================================
-// 2. Iterator Tests
-// ==========================================
+
 void testIterator() {
     cout << "\n--- Testing Iterator ---\n";
     
@@ -142,8 +138,6 @@ void testIterator() {
     */
 }
 
-// ==========================================
-// 3. PlayGame Logic Tests
 // ==========================================
 // Forward declaration of playGame so we can test it
 void playGame(CardList& alice, CardList& bob); 
