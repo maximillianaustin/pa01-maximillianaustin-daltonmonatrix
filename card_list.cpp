@@ -146,8 +146,8 @@ CardList::Node* CardList::removeHelper(Node* curr, card target){
     return curr;
 }
 
-void CardList::insert(card card) {
-    Node* newNode = new Node(card);
+void CardList::insert(card c) {
+    Node* newNode = new Node(c);
     if (root == nullptr) {
         root = newNode;
         return;
@@ -158,9 +158,9 @@ void CardList::insert(card card) {
 
     while (curr != nullptr) {
         parent = curr;
-        if (card < curr->data) {
+        if (c < curr->data) {
             curr = curr->left;
-        } else if (card > curr->data) {
+        } else if (c > curr->data) {
             curr = curr->right;
         } else {
             // Duplicate card found. 
@@ -171,18 +171,18 @@ void CardList::insert(card card) {
     }
 
     // Attach the new node to the parent we found
-    if (card < parent->data) {
+    if (c < parent->data) {
         parent->left = newNode;
     } else {
         parent->right = newNode;
     }
 }
 
-bool CardList::contains(card card) const {
+bool CardList::contains(card c) const {
     Node* curr = root;
     while (curr != nullptr) {
-        if (card == curr->data) return true;
-        if (card < curr->data) {
+        if (c == curr->data) return true;
+        if (c < curr->data) {
             curr = curr->left;
         } else {
             curr = curr->right;
@@ -191,14 +191,14 @@ bool CardList::contains(card card) const {
     return false;
 }
 
-CardList::Iterator CardList::find(card card) {
+CardList::Iterator CardList::find(card c) {
     Node* curr = root;
     while (curr != nullptr) {
-        if (card == curr->data) {
+        if (c == curr->data) {
             // Return an iterator pointing to this node
             return Iterator(curr, this);
         }
-        if (card < curr->data) {
+        if (c < curr->data) {
             curr = curr->left;
         } else {
             curr = curr->right;
