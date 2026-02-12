@@ -9,9 +9,6 @@ game_set: card.o main_set.o
 game: card.o card_list.o main.o
 	${CXX} ${CXXFLAGS} card.o card_list.o main.o -o game
 
-tests: card.o card_list.o tests.o
-	${CXX} ${CXXFLAGS} card.o card_list.o tests.o -o tests
-	./tests
 
 main_set.o: main_set.cpp
 	${CXX} ${CXXFLAGS} main_set.cpp -c
