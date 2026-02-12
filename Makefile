@@ -9,22 +9,20 @@ game_set: card.o main_set.o
 game: card.o card_list.o main.o
 	${CXX} ${CXXFLAGS} card.o card_list.o main.o -o game
 
-tests: tests.o card.o
-	$(CXX) $(CXXFLAGS) -o tests tests.o card.o
-
+tests: tests.o card.o card_list.o
+	$(CXX) $(CXXFLAGS) -o tests tests.o card.o card_list.o
 main_set.o: main_set.cpp
 	${CXX} ${CXXFLAGS} main_set.cpp -c
 
 main.o: main.cpp
 	${CXX} ${CXXFLAGS} main.cpp -c
 
-tests.o: tests.cpp
-	${CXX} ${CXXFLAGS} tests.cpp -c
+tests.o: tests.cpp card.h card_list.h
+	$(CXX) $(CXXFLAGS) -c tests.cpp
 
 card_list.o: card_list.cpp card_list.h
 	${CXX} ${CXXFLAGS} card_list.cpp -c
-tests.o: tests.cpp card.h card_list.h
-	$(CXX) $(CXXFLAGS) -c tests.cpp
+
 card.o: card.cpp card.h
 	${CXX} ${CXXFLAGS} card.cpp -c
 test: card.cpp test.cpp

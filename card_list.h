@@ -51,8 +51,7 @@ private:
 public:
 
     // Constructor / destructor
-    CardList();
-    ~CardList();
+    
 
     // Public BST operations
 

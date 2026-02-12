@@ -3,7 +3,7 @@
 // Implementation of the classes defined in card_list.h
 
 #include "card_list.h"
-
+#include <iostream>
 
 CardList::Iterator::Iterator(Node* n, CardList* l) : current(n), list(l) {}
 
@@ -114,7 +114,7 @@ CardList::Node* CardList::getPredecessor(Node* target){
 }
 
 void CardList::remove(card target){
-    remove(root, target);
+    removeHelper(root, target);
 }
 
 CardList::Node* CardList::removeHelper(Node* curr, card target){
@@ -217,9 +217,9 @@ void playGame(CardList& set1, CardList& set2){
       for (auto it = set1.begin(); it != set1.end(); ++it) {
         auto foundIt = set2.find(*it);
         if (foundIt != set2.end()) {
-          cout << "Alice picked matching card " << *it << endl;
-          set1.remove(it);
-          set2.remove(foundIt);
+          std::cout << "Alice picked matching card " << *it << std::endl;
+          set1.remove(*it);
+          set2.remove(*foundIt);
           matchfound = true;
           break;
         }
@@ -228,7 +228,7 @@ void playGame(CardList& set1, CardList& set2){
       for (auto it = set2.rbegin(); it != set2.rend(); --it) {
         auto foundIt = set1.find(*it);
         if (foundIt != set1.end()) {
-          cout << "Bob picked matching card " << *it << endl;
+          std::cout << "Bob picked matching card " << *it << std::endl;
           card match = *it;
           set2.remove(match);
           set1.remove(match);
@@ -241,14 +241,14 @@ void playGame(CardList& set1, CardList& set2){
   }
   
 
-  cout << "\nAlice's cards:" << endl;
+  std::cout << "\nAlice's cards:" << std::endl;
   for (const auto& c : set1) {
-    cout << c << endl;
+    std::cout << c << std::endl;
   }
 
-  cout << "\nBob's cards:" << endl; 
+  std::cout << "\nBob's cards:" << std::endl; 
   for (const auto& c : set2) {
-    cout << c << endl;
+    std::cout << c << std::endl;
   }
 }
 
