@@ -46,7 +46,7 @@ private:
     Node* getSmallest(Node* node);
     Node* getLargest(Node* node);
 
-    Node* removeHelper(Node* curr, Card target);
+    Node* removeHelper(Node* curr, card target);
 
 public:
 
