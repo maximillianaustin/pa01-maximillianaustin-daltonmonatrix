@@ -6,6 +6,16 @@
 #include <iostream>
 
 CardList::Iterator::Iterator(Node* n, CardList* l) : current(n), list(l) {}
+CardList::CardList() : root(nullptr) {}
+
+
+CardList::~CardList() {
+    // Implement a destructor to free all nodes
+    // You can use a post-order traversal to delete nodes
+    while (root != nullptr) {
+        remove(root->data);
+    }
+}
 
 CardList::Iterator& CardList::Iterator::operator++(){
     if(current){

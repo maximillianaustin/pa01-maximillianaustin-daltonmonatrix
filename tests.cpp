@@ -22,7 +22,7 @@ void testBSTPublicMethods() {
 
     // Test 1: Empty Tree Checks
     CardList emptyList;
-    card c1("h a"); // Hearts Ace
+    card c1("h 5"); // Hearts 5
     assertTrue(emptyList.contains(c1) == false, "Empty tree contains returns false");
     
     // Test 2: Single Node Insertion & Retrieval
