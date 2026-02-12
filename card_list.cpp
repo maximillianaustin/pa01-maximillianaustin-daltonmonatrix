@@ -111,3 +111,40 @@ CardList::Node* CardList::getPredecessor(Node* target){
     }
     return predecessor;
 }
+
+void CardList::remove(Card target){
+    return removeHelper(root, target);
+}
+
+CardList::Node* CardList::removeHelper(Node* curr, Card target){
+    if (curr == nullptr) return nullptr;
+
+    if (target < curr->data) {
+        curr->left = removeHelper(curr->left, target);
+    } else if (target > curr->data) {
+        curr->right = removeHelper(curr->right, target);
+    } 
+    else {
+        if (curr->left == nullptr) {
+            Node* temp = curr->right;
+            delete curr;
+            return temp;
+        } else if (curr->right == nullptr) {
+            Node* temp = curr->left;
+            delete curr;
+            return temp;
+        }
+
+        Node* temp = curr->right;
+        while (temp->left != nullptr) temp = temp->left;
+
+        curr->data = temp->data;
+
+        curr->right = removeHelper(curr->right, temp->data);
+    }
+    return curr;
+}
+
+void playGame(CardList& p1, CardList& p2){
+    
+}

@@ -46,6 +46,8 @@ private:
     Node* getSmallest(Node* node);
     Node* getLargest(Node* node);
 
+    Node* removeHelper(Node* curr, Card target);
+
 public:
 
     // Constructor / destructor
@@ -74,8 +76,7 @@ public:
     Node* getSuccessor(Node* target);
     Node* getPredecessor(Node* target);
 
-    std::vector<card> inorder() const;
-
+    void remove(Card target);
 };
 
 
