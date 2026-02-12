@@ -112,17 +112,17 @@ CardList::Node* CardList::getPredecessor(Node* target){
     return predecessor;
 }
 
-void CardList::erase(card target){
-    erase(root, target);
+void CardList::remove(card target){
+    remove(root, target);
 }
 
-CardList::Node* CardList::erase(Node* curr, card target){
+CardList::Node* CardList::removeHelper(Node* curr, card target){
     if (curr == nullptr) return nullptr;
 
     if (target < curr->data) {
-        curr->left = erase(curr->left, target);
+        curr->left = removeHelper(curr->left, target);
     } else if (target > curr->data) {
-        curr->right = erase(curr->right, target);
+        curr->right = removeHelper(curr->right, target);
     } 
     else {
         if (curr->left == nullptr) {
@@ -140,7 +140,7 @@ CardList::Node* CardList::erase(Node* curr, card target){
 
         curr->data = temp->data;
 
-        curr->right = erase(curr->right, temp->data);
+        curr->right = removeHelper(curr->right, temp->data);
     }
     return curr;
 }
@@ -208,7 +208,12 @@ CardList::Iterator CardList::find(card card) {
 }
 
 void playGame(CardList& alice, CardList& bob){
-    for
+    for(auto it = alice.begin(); it != alice.end(); ++it){
+        card currentCard = *it;
+        if(bob.contains(currentCard)){
+            alice.remove(currentCard)
+        }
+    }
 }
 
 

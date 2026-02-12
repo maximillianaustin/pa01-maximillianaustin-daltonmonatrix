@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 #include <cassert>
-#include "card_list.h" // Ensure this includes your Card struct/class definition
+#include "card_list.h" // Ensure this includes your Card class definition
 
 using namespace std;
 
@@ -22,7 +22,7 @@ void testBSTPublicMethods() {
 
     // Test 1: Empty Tree Checks
     CardList emptyList;
-    card c1("h", "ace");
+    card c1("h a"); // Hearts Ace
     assertTrue(emptyList.contains(c1) == false, "Empty tree contains returns false");
     
     // Test 2: Single Node Insertion & Retrieval
@@ -30,36 +30,36 @@ void testBSTPublicMethods() {
     singleList.insert(c1);
     assertTrue(singleList.contains(c1) == true, "Single node insert and retrieve");
     
-    card c2("s", "king");
+    card c2("s k"); // Spades King
     assertTrue(singleList.contains(c2) == false, "Single node check non-existent");
 
     // Test 3: Multiple Nodes Ordering
     CardList multiList;
-    card c3("d", "10");
-    card c4("c", "5");
+    // Suits order in your code: c, d, s, h
+    card c_root("d 10"); // Diamonds 10
+    card c_small("c 5"); // Clubs 5 (Smallest suit)
+    card c_large("s k"); // Spades King (Larger suit)
     
-    // Insert in specific order to test tree structure
-    multiList.insert(c3); // Root
-    multiList.insert(c1); // Smaller
-    multiList.insert(c4); // Smallest
-    multiList.insert(c2); // Larger
+    // Insert: Root, then a smaller suit, then a larger suit
+    multiList.insert(c_root); 
+    multiList.insert(c_small); 
+    multiList.insert(c_large); 
     
-    assertTrue(multiList.contains(c3) && multiList.contains(c4), "Multiple nodes insertion check");
+    assertTrue(multiList.contains(c_root) && multiList.contains(c_small), "Multiple nodes insertion check");
 
     // Test 4: Removal
-    multiList.remove(c4); // Remove a leaf
-    assertTrue(multiList.contains(c4) == false, "Remove leaf node");
-    assertTrue(multiList.contains(c3) == true, "Root still exists after leaf removal");
+    multiList.remove(c_small); // Remove a leaf
+    assertTrue(multiList.contains(c_small) == false, "Remove leaf node");
+    assertTrue(multiList.contains(c_root) == true, "Root still exists after leaf removal");
 
     // Test 5: Edge Cases (Non-existent & Duplicates)
-    card c5("h", "7");
-    multiList.remove(c5); // Try to remove card that isn't there
-    assertTrue(multiList.contains(c3), "Removing non-existent card does not break tree");
+    card c_fake("h 7");
+    multiList.remove(c_fake); // Try to remove card that isn't there
+    assertTrue(multiList.contains(c_root), "Removing non-existent card does not break tree");
 
-    // Assuming insert handles duplicates gracefully (either ignores or allows)
-    // We just check it doesn't crash
-    multiList.insert(c3); 
-    assertTrue(multiList.contains(c3), "Duplicate insertion safety check");
+    // Duplicate insertion check (assuming your insert allows silent failure or ignores duplicates)
+    multiList.insert(c_root); 
+    assertTrue(multiList.contains(c_root), "Duplicate insertion safety check");
 }
 
 // ==========================================
@@ -70,42 +70,58 @@ void testIterator() {
     
     // Test 1: Empty Tree Iterator
     CardList empty;
-    // Note: You need to define operator== and operator!= in your Iterator class for this to compile!
-    // If you haven't yet, add: bool operator==(const Iterator& other) const { return current == other.current; }
+    // Note: Ensure your Iterator class has operator==
     assertTrue(empty.begin() == empty.end(), "Empty tree begin() == end()");
 
     // Test 2: Single Node Iterator
     CardList single;
-    card c1("h", "ace");
+    card c1("h a");
     single.insert(c1);
     
     auto it = single.begin();
-    // Assuming your Iterator dereference returns a Card&
-    assertTrue((*it).suit == "h" && (*it).rank == "ace", "Iterator points to single element");
+    // Use operator== to check if the card is correct
+    assertTrue(*it == c1, "Iterator points to single element");
     
     ++it;
     assertTrue(it == single.end(), "Iterator increments to end after single element");
 
     // Test 3: Multiple Nodes In-Order Traversal
     CardList tree;
-    // Insert: 10, 5, 20 (Order depends on your Card operator< logic)
-    // Let's assume suit order or rank order. 
-    // Constructing a scenario where we know the sorted order:
-    card small("c", "2");
-    card medium("c", "5");
-    card large("c", "9");
+    // Insert cards with same suit to test Value ordering
+    // OR different suits to test Suit ordering
+    // Suits: c (0), d (1), s (2), h (3)
+    card small("c 2");   // Suit 0
+    card medium("d 5");  // Suit 1
+    card large("h 9");   // Suit 3
     
     tree.insert(medium);
     tree.insert(small);
     tree.insert(large);
     
-    // Expected order: small -> medium -> large
+    // Expected order based on card::operator<: small ("c 2") -> medium ("d 5") -> large ("h 9")
     auto iter = tree.begin();
-    bool orderCorrect = ((*iter).rank == "2");
+    
+    // Step 1
+    bool orderCorrect = (*iter == small); 
+    if (!orderCorrect) cout << "Expected c 2, got " << *iter << endl;
+    
+    // Step 2
     ++iter; 
-    orderCorrect &= ((*iter).rank == "5");
+    if (iter != tree.end()) {
+        orderCorrect &= (*iter == medium);
+        if (!(*iter == medium)) cout << "Expected d 5, got " << *iter << endl;
+    } else {
+        orderCorrect = false;
+    }
+
+    // Step 3
     ++iter; 
-    orderCorrect &= ((*iter).rank == "9");
+    if (iter != tree.end()) {
+        orderCorrect &= (*iter == large);
+        if (!(*iter == large)) cout << "Expected h 9, got " << *iter << endl;
+    } else {
+        orderCorrect = false;
+    }
     
     assertTrue(orderCorrect, "In-order traversal is correct");
 
@@ -117,23 +133,19 @@ void testIterator() {
     assertTrue(it1 != it2, "Iterator inequality check");
 
     // Test 5: Decrementing Logic (rbegin)
-    // Note: This requires rbegin() and operator-- to be implemented correctly
-    /* Commented out if you haven't implemented rbegin/operator-- yet.
-       If you have, uncomment this!
-    */
+    // Uncomment this block if you implemented rbegin() and operator--
     /*
     auto rit = tree.rbegin(); 
-    // Should start at largest ("c", "9")
-    assertTrue((*rit).rank == "9", "Reverse iterator starts at largest");
-    --rit; // Should move to "c", "5"
-    assertTrue((*rit).rank == "5", "Reverse iterator decrements correctly");
+    assertTrue(*rit == large, "Reverse iterator starts at largest");
+    --rit; 
+    assertTrue(*rit == medium, "Reverse iterator decrements correctly");
     */
 }
 
 // ==========================================
 // 3. PlayGame Logic Tests
 // ==========================================
-// We need to declare playGame here if it's not in a header
+// Forward declaration of playGame so we can test it
 void playGame(CardList& alice, CardList& bob); 
 
 void testGameLogic() {
@@ -143,9 +155,9 @@ void testGameLogic() {
     CardList aliceHand;
     CardList bobHand;
     
-    card common("h", "ace");
-    card aliceUnique("s", "2");
-    card bobUnique("d", "9");
+    card common("h a");
+    card aliceUnique("s 2");
+    card bobUnique("d 9");
     
     aliceHand.insert(common);
     aliceHand.insert(aliceUnique);
