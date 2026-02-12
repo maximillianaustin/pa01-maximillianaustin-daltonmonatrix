@@ -124,7 +124,7 @@ CardList::Node* CardList::getPredecessor(Node* target){
 }
 
 void CardList::remove(card target){
-    removeHelper(root, target);
+    root = removeHelper(root, target);
 }
 
 CardList::Node* CardList::removeHelper(Node* curr, card target){
