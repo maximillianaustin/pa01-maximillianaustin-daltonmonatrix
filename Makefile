@@ -24,7 +24,8 @@ tests.o: tests.cpp
 
 card_list.o: card_list.cpp card_list.h
 	${CXX} ${CXXFLAGS} card_list.cpp -c
-
+tests.o: tests.cpp card.h card_list.h
+	$(CXX) $(CXXFLAGS) -c tests.cpp
 card.o: card.cpp card.h
 	${CXX} ${CXXFLAGS} card.cpp -c
 test: card.cpp test.cpp
