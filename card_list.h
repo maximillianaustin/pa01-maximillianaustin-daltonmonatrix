@@ -46,7 +46,7 @@ private:
     Node* getSmallest(Node* node);
     Node* getLargest(Node* node);
 
-    Node* removeHelper(Node* curr, card target);
+    Node* erase(Node* curr, card target);
 
 public:
 
@@ -76,7 +76,10 @@ public:
     Node* getSuccessor(Node* target);
     Node* getPredecessor(Node* target);
 
-    void remove(Card target);
+    void erase(card target);
+    void insert(card c);
+    bool contains(card c) const;
+    Iterator find(card c);
 };
 
 
