@@ -207,6 +207,9 @@ CardList::Iterator CardList::find(card card) {
     return end(); 
 }
 
+void playGame(CardList& alice, CardList& bob){
+    for
+}
 
 
 /*
