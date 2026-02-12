@@ -4,13 +4,6 @@
 
 #include "card_list.h"
 
-CardList::CardList() {
-    
-}
-
-CardList::~CardList() {
-    
-}
 
 CardList::Iterator::Iterator(Node* n, CardList* l) : current(n), list(l) {}
 
@@ -30,6 +23,14 @@ CardList::Iterator& CardList::Iterator::operator--(){
 
 card& CardList::Iterator::operator*(){
     return current->data;
+}
+
+bool CardList::Iterator::operator==(const Iterator& other) const{
+    return this->current == other.current;
+}
+
+bool CardList::Iterator::operator!=(const Iterator& other) const{
+    return !(*this == other);
 }
 
 CardList::Iterator CardList::begin(){
@@ -207,13 +208,48 @@ CardList::Iterator CardList::find(card card) {
     return end(); 
 }
 
-void playGame(CardList& alice, CardList& bob){
-    for(auto it = alice.begin(); it != alice.end(); ++it){
-        card currentCard = *it;
-        if(bob.contains(currentCard)){
-            alice.remove(currentCard)
+void playGame(CardList& set1, CardList& set2){
+  bool matchfound = true;
+  bool s1turn = true;
+  while (matchfound) {
+    matchfound = false;
+    if (s1turn) {
+      for (auto it = set1.begin(); it != set1.end(); ++it) {
+        auto foundIt = set2.find(*it);
+        if (foundIt != set2.end()) {
+          cout << "Alice picked matching card " << *it << endl;
+          set1.remove(it);
+          set2.remove(foundIt);
+          matchfound = true;
+          break;
         }
-    }
+      }
+    } else {
+      for (auto it = set2.rbegin(); it != set2.rend(); --it) {
+        auto foundIt = set1.find(*it);
+        if (foundIt != set1.end()) {
+          cout << "Bob picked matching card " << *it << endl;
+          card match = *it;
+          set2.remove(match);
+          set1.remove(match);
+          matchfound = true;
+          break;
+        }
+      }
+    } 
+    s1turn = !s1turn;
+  }
+  
+
+  cout << "\nAlice's cards:" << endl;
+  for (const auto& c : set1) {
+    cout << c << endl;
+  }
+
+  cout << "\nBob's cards:" << endl; 
+  for (const auto& c : set2) {
+    cout << c << endl;
+  }
 }
 
 

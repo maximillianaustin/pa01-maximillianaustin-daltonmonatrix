@@ -61,7 +61,9 @@ public:
         Iterator(Node* n, CardList* l);
         card& operator*();         
         Iterator& operator++();
-        Iterator& operator--();    
+        Iterator& operator--();
+        bool operator!=(const Iterator& other) const;
+        bool operator==(const Iterator& other) const;
     private:
         Node* current;
         CardList* list;
